@@ -36,7 +36,7 @@ async function context(request, params) {
 }
 function view(registration, payment, open) {
   const amount = Math.round(Number(registration.registration_fee) * 100);
-  const valid = payment && payment.amount_paise === amount && payment.status === "pending" && open && enabled();
+  const valid = registration.registration_status === "pending_payment" && registration.payment_status === "pending" && payment && payment.amount_paise === amount && payment.status === "pending" && open && enabled();
   const uri = valid ? "upi://pay?" + new URLSearchParams({ pa: payment.merchant_upi, pn: payment.merchant_name, am: (amount / 100).toFixed(2), cu: "INR", tr: payment.id.replace(/-/g, ""), tn: registration.registration_id }) : null;
   return { success: true, enabled: enabled(), registration_id: registration.registration_id, registration_status: registration.registration_status, payment_status: registration.payment_status, amount_paise: amount, status: payment?.status || registration.payment_status, payment_id: payment?.id || null, merchant_name: payment?.merchant_name || null, upi_uri: uri, utr: payment?.utr || null, payment_open: open };
 }
