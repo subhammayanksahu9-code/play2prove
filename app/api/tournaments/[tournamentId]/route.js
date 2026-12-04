@@ -105,7 +105,7 @@ async function payload(request, db, tournament) {
     if (registration) {
       const ownTeam = teamMap.get(text(registration.teamId));
       if (ownTeam) registration.teamName = text(ownTeam.team_name);
-      const eligible = !["cancelled", "rejected", "disqualified"].includes(text(registration.registrationStatus).toLowerCase()) && registration.paymentStatus !== "failed";
+      const eligible = text(registration.registrationStatus).toLowerCase() === "confirmed" && ["paid", "verified", "not_required"].includes(text(registration.paymentStatus).toLowerCase());
       if (eligible) {
         const lifecycle = getTournamentLifecycle({ matchDate: tournament.match_date, startTime: tournament.start_time });
         const now = Date.now();
